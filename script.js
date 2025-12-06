@@ -45,6 +45,44 @@ const gameBoard = (function() {
     }
 })();
 
+const players = (function() {
+    let player1;
+    let player2;
+
+    function createPlayer(name) {
+        return { name };
+    }
+
+    function resetPlayers() {
+        player1 = '';
+        player2 = '';
+    }
+
+    function createPlayer1(name) {
+        player1 = createPlayer(name);
+    }
+
+    function createPlayer2(name) {
+        player2 = createPlayer(name);
+    }
+
+    function printPlayers() {
+        console.log(player1);
+        console.log(player2);
+    }
+
+    return {
+        createPlayer1,
+        createPlayer2,
+        resetPlayers,
+        printPlayers
+    }
+})();
+
 gameBoard.printBoard();
 gameBoard.playCell(2, 3, 'poronga');
 gameBoard.printBoard();
+
+players.createPlayer1('a');
+players.createPlayer2('b');
+
