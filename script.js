@@ -2,6 +2,13 @@ const gameBoard = (function() {
     const board = [];
     const boardSize = 3;
 
+    // Create board
+    for (let i = 1; i <= boardSize; i++) {
+        for (let j = 1; j <= boardSize; j++) {
+            board.push(createCell(i, j));
+        }
+    }
+
     function createCell(row, column) {
         const cellRow = row;
         const cellColumn = column;
@@ -17,11 +24,14 @@ const gameBoard = (function() {
         }
     }
 
-    function createBoard() {
-        for (let i = 1; i <= boardSize; i++) {
-            for (let j = 1; j <= boardSize; j++) {
-                board.push(createCell(i, j));
+    function playCell(row, column, player) {
+        for (let cell of board) {
+            if (cell.cellRow !== row || cell.cellColumn !== column) {
+                continue;
             }
+            cell.played = true;
+            cell.playedBy = player;
+            break;
         }
     }
 
@@ -30,10 +40,11 @@ const gameBoard = (function() {
     }
 
     return {
-        createBoard,
-        printBoard
+        printBoard,
+        playCell
     }
 })();
 
-gameBoard.createBoard();
+gameBoard.printBoard();
+gameBoard.playCell(2, 3, 'poronga');
 gameBoard.printBoard();
