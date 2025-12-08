@@ -36,8 +36,12 @@ const game = (function() {
             }
         }
 
+        function getColumn(column) {
+            return board.filter(cell => cell.cellColumn === column);
+        }
+
         function playCell(player, cell) {
-            if (isPlayed(cell)) {
+            if (isCellPlayed(cell)) {
                 console.log('Cell is already played');
                 return;
             }
@@ -46,7 +50,7 @@ const game = (function() {
             cell.playedBy = player;
         }
 
-        function isPlayed(cell) {
+        function isCellPlayed(cell) {
             return cell.played;
         }
 
@@ -56,16 +60,12 @@ const game = (function() {
 
         return {
             getCell,
-            isPlayed,
+            getColumn,
+            isCellPlayed,
             printBoard,
             playCell
         }
     })();
-
-    // gameBoard.playCell('aaa', 1, 2);
-    // gameBoard.playCell('bbb', 1, 2);
-
-    // gameBoard.printBoard();
 
     const players = (function() {
         let player1;
@@ -111,22 +111,26 @@ const game = (function() {
     })();
 
     function start() {
-        players.createPlayer1(prompt('player1'));
-        players.createPlayer2(prompt('player2'));
+        // players.createPlayer1(prompt('player1'));
+        // players.createPlayer2(prompt('player2'));
 
-        let currentPlayer;
+        // let currentPlayer;
+        let currentPlayer = 'a';
         winner = null;
 
-        while (winner === null) {
-            if (currentPlayer === players.getPlayer1()) {
-                currentPlayer = players.getPlayer2();
-            } else {
-                currentPlayer = players.getPlayer1();
-            }
+        // while (winner === null) {
+            // if (currentPlayer === players.getPlayer1()) {
+            //     currentPlayer = players.getPlayer2();
+            // } else {
+            //     currentPlayer = players.getPlayer1();
+            // }
 
             playRound(currentPlayer);
-            winner = currentPlayer;
-        }
+            playRound(currentPlayer);
+            playRound(currentPlayer);
+            winner = checkWinner(currentPlayer);
+            console.log(winner);
+        // }
     }
 
     function playRound(player) {
@@ -136,10 +140,27 @@ const game = (function() {
                 +prompt('row'),
                 +prompt('column')
             );
-        } while (gameBoard.isPlayed(currentCell));
+        } while (gameBoard.isCellPlayed(currentCell));
 
         gameBoard.playCell(player, currentCell);
         gameBoard.printBoard();
+    }
+
+    function checkWinner(player) {
+        for (let columnNumber = 1; columnNumber <= 3; columnNumber++) {
+            const boardColumn = gameBoard.getColumn(columnNumber);
+            let samePlayerCount = 0;
+
+            boardColumn.forEach(cell => {
+                if (cell.playedBy === player) {
+                    samePlayerCount++;
+                }
+            });
+
+            if (samePlayerCount === 3) return player;
+        }
+
+        return null;
     }
 
     return {
