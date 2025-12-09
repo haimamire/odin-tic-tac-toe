@@ -42,6 +42,24 @@ const game = (function() {
         function getColumn(column) {
             return board.filter(cell => cell.cellColumn === column);
         }
+        function getDiagonal(n) {
+            switch (n) {
+                case 1: {
+                    return board.filter(cell => cell.cellRow === cell.cellColumn);
+                }
+                case 2: {
+                    return board.filter(
+                        (cell, index) => 
+                            index !== 0
+                            && index !== 8
+                            && index % n === 0
+                    );
+                }
+                default: {
+                    break;
+                }
+            };
+        }
 
         function playCell(player, cell) {
             if (isCellPlayed(cell)) {
@@ -63,8 +81,9 @@ const game = (function() {
 
         return {
             getCell,
-            getColumn,
             getRow,
+            getColumn,
+            getDiagonal,
             isCellPlayed,
             printBoard,
             playCell
@@ -130,9 +149,9 @@ const game = (function() {
             // }
 
             // playRound(currentPlayer);
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 1));
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 2));
             gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(2, 2));
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(3, 1));
             winner = checkWinner(currentPlayer);
             console.log('winner ' + winner);
             gameBoard.printBoard();
@@ -166,6 +185,12 @@ const game = (function() {
             if (playerCompletedLine(player, boardColumn)) return player;
         }
         // Check diagonals
+        for (let i = 1; i <= 2; i++) {
+            const boardLine = gameBoard.getDiagonal(i);
+            console.log(boardLine);
+
+            if (playerCompletedLine(player, boardLine)) return player;
+        }
 
         return null;
     }
