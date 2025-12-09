@@ -166,10 +166,8 @@ const game = (function() {
         }
     })();
 
-    players.createPlayer1('a');
-    // players.createPlayer1(prompt('player1'));
-    players.createPlayer2('b');
-    // players.createPlayer2(prompt('player2'));
+    players.createPlayer1(prompt('Select a name for player 1'));
+    players.createPlayer2(prompt('Select a name for player 2'));
 
     let winner = null;
     let currentPlayer = players.getPlayer1();
