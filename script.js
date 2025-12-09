@@ -167,16 +167,24 @@ const game = (function() {
     }
 
     function playRound(currentCell) {
-        console.log(currentPlayer);
-
+        if (winner !== null) {
+            alert('The game has already finished.');
+            return;
+        }
         if (gameBoard.isCellPlayed(currentCell)) {
             alert('Already played');
             return;
         }
 
         gameBoard.playCell(currentPlayer, currentCell);
-        gameBoard.printBoard();
 
+        winner = checkWinner(currentPlayer);
+        if (winner !== null) {
+            alert(`The winner is: ${winner.name}!`);
+            return;
+        }
+
+        // Change current player after round
         if (currentPlayer === players.getPlayer1()) {
             currentPlayer = players.getPlayer2();
         } else {
@@ -200,7 +208,6 @@ const game = (function() {
         // Check diagonals
         for (let i = 1; i <= 2; i++) {
             const boardLine = gameBoard.getDiagonal(i);
-            console.log(boardLine);
 
             if (playerCompletedLine(player, boardLine)) return player;
         }
