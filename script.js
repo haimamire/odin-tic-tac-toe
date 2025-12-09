@@ -41,7 +41,10 @@ const game = (function() {
             cellElem.addEventListener('click', (e) => {
                 if (playRound(cell)) {
                     const cellSymbol = currentPlayer === players.getPlayer1() ? 'X' : 'O';
+                    const cellClass = currentPlayer === players.getPlayer1() ? 'played-p1' : 'played-p2';
+
                     e.target.textContent = cellSymbol;
+                    e.target.classList.add(cellClass);
                     
                     changeCurrentPlayer();
                 }
@@ -154,8 +157,10 @@ const game = (function() {
     })();
 
     function start() {
-        players.createPlayer1(prompt('player1'));
-        players.createPlayer2(prompt('player2'));
+        players.createPlayer1('b');
+        // players.createPlayer1(prompt('player1'));
+        players.createPlayer2('a');
+        // players.createPlayer2(prompt('player2'));
 
         winner = null;
         currentPlayer = players.getPlayer1();
@@ -167,7 +172,6 @@ const game = (function() {
             return false;
         }
         if (gameBoard.isCellPlayed(currentCell)) {
-            alert('Already played');
             return false;
         }
 

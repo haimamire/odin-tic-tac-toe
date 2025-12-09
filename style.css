@@ -1,4 +1,37 @@
+:root {
+  --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  user-select: none;
+}
+
+body {
+    font-family: var(--system-ui);
+    font-weight: bold;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .game-container {
     display: grid;
     grid-template: repeat(3, 50px) / repeat(3, 50px);
+    grid-gap: 10px;
+}
+
+.cell {
+    background-color: rgb(232, 232, 232);
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cell.played-p1 {
+    background-color: rgb(255, 129, 129);
+}
+
+.cell.played-p2 {
+    background-color: rgb(85, 171, 232);
 }
