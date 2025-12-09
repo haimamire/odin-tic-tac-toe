@@ -1,7 +1,4 @@
 const game = (function() {
-    let winner;
-    let currentPlayer;
-
     const gameBoard = (function() {
         const board = [];
         const boardSize = 3;
@@ -102,14 +99,27 @@ const game = (function() {
             console.table(board);
         }
 
+        function resetBoard() {
+            for (let cell of board) {
+                cell.played = false;
+                cell.playedBy = '';
+            }
+
+            for (let cellElem of document.querySelectorAll('.cell')) {
+                cellElem.textContent = '-';
+                cellElem.classList = 'cell';
+            }
+        }
+
         return {
             getCell,
             getRow,
             getColumn,
             getDiagonal,
+            playCell,
             isCellPlayed,
             printBoard,
-            playCell
+            resetBoard,
         }
     })();
 
@@ -156,14 +166,19 @@ const game = (function() {
         }
     })();
 
-    function start() {
-        players.createPlayer1('b');
-        // players.createPlayer1(prompt('player1'));
-        players.createPlayer2('a');
-        // players.createPlayer2(prompt('player2'));
+    players.createPlayer1('a');
+    // players.createPlayer1(prompt('player1'));
+    players.createPlayer2('b');
+    // players.createPlayer2(prompt('player2'));
 
+    let winner = null;
+    let currentPlayer = players.getPlayer1();
+
+    function restart() {
         winner = null;
         currentPlayer = players.getPlayer1();
+
+        gameBoard.resetBoard();
     }
 
     function playRound(currentCell) {
@@ -230,9 +245,19 @@ const game = (function() {
     }
 
     return {
-        start
+        restart
     }
 
 })();
 
-game.start();
+const controllersElem = document.querySelector('.controllers-container');
+const restartBtn = Object.assign(document.createElement('button'), {
+    textContent: 'Restart',
+    classList: 'restart-btn'
+});
+
+restartBtn.addEventListener('click', () => {
+    game.restart();
+})
+
+controllersElem.appendChild(restartBtn);
