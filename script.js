@@ -38,8 +38,13 @@ const game = (function() {
                 textContent: '-',
             });
 
-            cellElem.addEventListener('click', () => {
-                playRound(cell);
+            cellElem.addEventListener('click', (e) => {
+                if (playRound(cell)) {
+                    const cellSymbol = currentPlayer === players.getPlayer1() ? 'X' : 'O';
+                    e.target.textContent = cellSymbol;
+                    
+                    changeCurrentPlayer();
+                }
             });
 
             gameContainerElem.appendChild(cellElem);
@@ -154,26 +159,16 @@ const game = (function() {
 
         winner = null;
         currentPlayer = players.getPlayer1();
-
-        // while (winner === null) {
-
-        //     playRound(currentPlayer);
-        //     // gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
-        //     winner = checkWinner(currentPlayer);
-        //     gameBoard.printBoard();
-        // }
-
-        // console.log('winner ' + winner.name);
     }
 
     function playRound(currentCell) {
         if (winner !== null) {
             alert('The game has already finished.');
-            return;
+            return false;
         }
         if (gameBoard.isCellPlayed(currentCell)) {
             alert('Already played');
-            return;
+            return false;
         }
 
         gameBoard.playCell(currentPlayer, currentCell);
@@ -181,10 +176,12 @@ const game = (function() {
         winner = checkWinner(currentPlayer);
         if (winner !== null) {
             alert(`The winner is: ${winner.name}!`);
-            return;
         }
+        
+        return true;
+    }
 
-        // Change current player after round
+    function changeCurrentPlayer() {
         if (currentPlayer === players.getPlayer1()) {
             currentPlayer = players.getPlayer2();
         } else {
