@@ -42,7 +42,7 @@ const game = (function() {
 
         function playCell(player, cell) {
             if (isCellPlayed(cell)) {
-                console.log('Cell is already played');
+                alert('Cell is already played');
                 return;
             }
 
@@ -125,11 +125,12 @@ const game = (function() {
             //     currentPlayer = players.getPlayer1();
             // }
 
-            playRound(currentPlayer);
-            playRound(currentPlayer);
-            playRound(currentPlayer);
+            // playRound(currentPlayer);
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(2, 3));
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(3, 3));
             winner = checkWinner(currentPlayer);
-            console.log(winner);
+            console.log('winner ' + winner);
         // }
     }
 
@@ -149,18 +150,26 @@ const game = (function() {
     function checkWinner(player) {
         for (let columnNumber = 1; columnNumber <= 3; columnNumber++) {
             const boardColumn = gameBoard.getColumn(columnNumber);
-            let samePlayerCount = 0;
 
-            boardColumn.forEach(cell => {
-                if (cell.playedBy === player) {
-                    samePlayerCount++;
-                }
-            });
+            console.log(boardColumn);
 
-            if (samePlayerCount === 3) return player;
+            if (playerCompletedLine(player, boardColumn)) return player;
         }
 
         return null;
+    }
+
+    function playerCompletedLine(player, boardLine) {
+        let samePlayerCount = 0;
+
+        boardLine.forEach(cell => {
+            if (cell.playedBy === player) {
+                samePlayerCount++;
+            }
+        });
+        
+        if (samePlayerCount === 3) return true;
+        return false;
     }
 
     return {
