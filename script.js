@@ -4,11 +4,15 @@ const game = (function() {
     const gameBoard = (function() {
         const board = [];
         const boardSize = 3;
+        const gameContainerElem = document.querySelector('.game-container');
 
         // Create board
         for (let i = 1; i <= boardSize; i++) {
             for (let j = 1; j <= boardSize; j++) {
-                board.push(createCell(i, j));
+                const cell = createCell(i, j);
+                board.push(cell);
+
+                assignDOMCell(cell);
             }
         }
 
@@ -25,6 +29,14 @@ const game = (function() {
                 played,
                 playedBy
             }
+        }
+
+        function assignDOMCell(cell) {
+            const cellElem = Object.assign(document.createElement('div'), {
+                classList: 'cell',
+                textContent: '-',
+            });
+            gameContainerElem.appendChild(cellElem);
         }
 
         function getCell(row, column) {
@@ -134,28 +146,26 @@ const game = (function() {
     })();
 
     function start() {
-        // players.createPlayer1(prompt('player1'));
-        // players.createPlayer2(prompt('player2'));
+        players.createPlayer1(prompt('player1'));
+        players.createPlayer2(prompt('player2'));
 
-        // let currentPlayer;
-        let currentPlayer = 'a';
+        let currentPlayer;
         winner = null;
 
-        // while (winner === null) {
-            // if (currentPlayer === players.getPlayer1()) {
-            //     currentPlayer = players.getPlayer2();
-            // } else {
-            //     currentPlayer = players.getPlayer1();
-            // }
+        while (winner === null) {
+            if (currentPlayer === players.getPlayer1()) {
+                currentPlayer = players.getPlayer2();
+            } else {
+                currentPlayer = players.getPlayer1();
+            }
 
-            // playRound(currentPlayer);
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(2, 2));
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(3, 1));
+            playRound(currentPlayer);
+            // gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
             winner = checkWinner(currentPlayer);
-            console.log('winner ' + winner);
             gameBoard.printBoard();
-        // }
+        }
+
+        console.log('winner ' + winner.name);
     }
 
     function playRound(player) {
@@ -214,4 +224,4 @@ const game = (function() {
 
 })();
 
-game.start();
+// game.start();
