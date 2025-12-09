@@ -36,6 +36,9 @@ const game = (function() {
             }
         }
 
+        function getRow(row) {
+            return board.filter(cell => cell.cellRow === row);
+        }
         function getColumn(column) {
             return board.filter(cell => cell.cellColumn === column);
         }
@@ -61,6 +64,7 @@ const game = (function() {
         return {
             getCell,
             getColumn,
+            getRow,
             isCellPlayed,
             printBoard,
             playCell
@@ -126,11 +130,12 @@ const game = (function() {
             // }
 
             // playRound(currentPlayer);
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 1));
+            gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 2));
             gameBoard.playCell(currentPlayer, gameBoard.getCell(1, 3));
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(2, 3));
-            gameBoard.playCell(currentPlayer, gameBoard.getCell(3, 3));
             winner = checkWinner(currentPlayer);
             console.log('winner ' + winner);
+            gameBoard.printBoard();
         // }
     }
 
@@ -148,13 +153,19 @@ const game = (function() {
     }
 
     function checkWinner(player) {
+        // Check rows
+        for (let rowNumber = 1; rowNumber <= 3; rowNumber++) {
+            const boardRow = gameBoard.getRow(rowNumber);
+
+            if (playerCompletedLine(player, boardRow)) return player;
+        }
+        // Check columns
         for (let columnNumber = 1; columnNumber <= 3; columnNumber++) {
             const boardColumn = gameBoard.getColumn(columnNumber);
 
-            console.log(boardColumn);
-
             if (playerCompletedLine(player, boardColumn)) return player;
         }
+        // Check diagonals
 
         return null;
     }
